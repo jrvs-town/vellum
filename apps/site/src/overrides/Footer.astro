@@ -9,7 +9,7 @@ import Pagination from 'virtual:starlight/components/Pagination';
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
 import JrvsWorksStamp from '@srdtown/ui/astro/jrvs-works-stamp';
-import RollsByRandsum from '../components/RollsByRandsum.astro';
+import RollsBy from '@randsum/ui/astro/rolls-by';
 ---
 
 <footer class="sl-flex">
@@ -19,7 +19,7 @@ import RollsByRandsum from '../components/RollsByRandsum.astro';
   </div>
   <span class="stamps sl-flex">
     <JrvsWorksStamp />
-    <RollsByRandsum />
+    <RollsBy />
   </span>
   <Pagination />
 
@@ -79,7 +79,7 @@ import RollsByRandsum from '../components/RollsByRandsum.astro';
     color: var(--color-label);
   }
   .stamps :global(st-jrvs-works-stamp),
-  .stamps :global(.rolls-by svg) {
+  .stamps :global(randsum-rolls-by) {
     block-size: 1.25rem;
   }
 

@@ -1,5 +1,5 @@
 import './Stamps.css';
-import rollsBy from '../../../docs/branding/rolls-by-randsum.svg?raw';
+import { RollsBy } from '@randsum/ui/react/rolls-by';
 import { JrvsWorksStamp } from '@srdtown/ui/react/jrvs-works-stamp';
 import { showStamps } from './showStamps';
 
@@ -16,20 +16,7 @@ export function Stamps() {
   return (
     <div className="stamps">
       <JrvsWorksStamp target="_blank" />
-      <RollsByRandsum />
+      <RollsBy target="_blank" />
     </div>
-  );
-}
-
-/** The Rolls by RANDSUM stamp, inked in currentColor. Swap for <randsum-rolls-by> once @randsum/ui ships it. */
-function RollsByRandsum() {
-  return (
-    <a
-      className="stamps__rolls-by"
-      href="https://randsum.dev"
-      target="_blank"
-      rel="noopener"
-      dangerouslySetInnerHTML={{ __html: rollsBy }}
-    />
   );
 }
