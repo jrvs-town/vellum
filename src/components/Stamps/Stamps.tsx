@@ -1,5 +1,4 @@
 import './Stamps.css';
-import type { MouseEvent } from 'react';
 import rollsBy from '../../../docs/branding/rolls-by-randsum.svg?raw';
 import { JrvsWorksStamp } from '@srdtown/ui/react/jrvs-works-stamp';
 import { showStamps } from './showStamps';
@@ -15,25 +14,11 @@ import { showStamps } from './showStamps';
 export function Stamps() {
   if (!showStamps()) return null;
   return (
-    <div className="stamps" onClick={inNewTab}>
-      <JrvsWorksStamp />
+    <div className="stamps">
+      <JrvsWorksStamp target="_blank" />
       <RollsByRandsum />
     </div>
   );
-}
-
-/**
- * The kit's stamp opens in a new tab too: it has no target of its own. A
- * modified click (a background tab, a new window) is left to the browser.
- */
-function inNewTab(event: MouseEvent) {
-  if (event.defaultPrevented || event.button !== 0) return;
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.nativeEvent.composedPath().find((node) => node instanceof HTMLAnchorElement);
-  if (!(link instanceof HTMLAnchorElement) || link.target === '_blank') return;
-  // Never the setup tab itself: that would drop the camera preview.
-  event.preventDefault();
-  window.open(link.href, '_blank', 'noopener');
 }
 
 /** The Rolls by RANDSUM stamp, inked in currentColor. Swap for <randsum-rolls-by> once @randsum/ui ships it. */
