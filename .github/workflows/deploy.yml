@@ -28,7 +28,7 @@ jobs:
       name: production
       url: https://vellumhud.com
     env:
-      # Deploy credentials live in the jrvs-town-ci 1Password Environment; GitHub
+      # Deploy credentials live in the jrvs-works-ci 1Password Environment; GitHub
       # holds only the service-account token and the Environment's id.
       HAS_CLOUDFLARE: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN != '' && vars.OP_ENVIRONMENT_ID != '' }}
     steps:
