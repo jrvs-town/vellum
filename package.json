@@ -28,7 +28,7 @@
     "@fontsource/barlow": "5",
     "@fontsource/barlow-condensed": "5",
     "@fontsource/ibm-plex-mono": "5",
-    "@randsum/daggerheart": "1.1.1",
+    "@randsum/games": "6.0.0",
     "@vellum/protocol": "workspace:*",
     "@vellum/tracking": "workspace:*",
     "react": "^19.2.0",

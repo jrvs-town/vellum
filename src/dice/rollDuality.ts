@@ -1,11 +1,11 @@
-import { roll } from '@randsum/daggerheart';
+import { roll } from '@randsum/games/daggerheart';
 
 /**
  * Daggerheart's Duality Dice: a d12 Hope die and a d12 Fear die rolled
  * together, plus a flat modifier and an optional Advantage/Disadvantage d6.
  * The higher duality die decides the outcome; matching dice are a critical.
  *
- * This is a thin, typed seam over `@randsum/daggerheart` so the UI depends on
+ * This is a thin, typed seam over `@randsum/games/daggerheart` so the UI depends on
  * a stable local shape rather than the roller engine's wrapper type.
  */
 
@@ -42,6 +42,13 @@ const ADVANTAGE_ARG = {
   disadvantage: 'Disadvantage',
 } as const;
 
+/** The engine's outcome names, in Vellum's own words. */
+const OUTCOME = {
+  hope: 'hope',
+  fear: 'fear',
+  critical_hope: 'critical hope',
+} as const satisfies Record<string, DualityOutcome>;
+
 export function rollDuality(input: DualityRollInput = {}): DualityRoll {
   const modifier = input.modifier ?? 0;
   const rolledWith = input.advantage ?? 'none';
@@ -51,19 +58,14 @@ export function rollDuality(input: DualityRollInput = {}): DualityRoll {
     ...(rolledWith !== 'none' ? { rollingWith: ADVANTAGE_ARG[rolledWith] } : {}),
   });
 
-  // The roller engine types `details` as optional, but a Daggerheart roll
-  // always resolves the duality dice — a missing payload is a contract break.
-  if (!details) {
-    throw new Error('randsum daggerheart roll returned no duality details');
-  }
-
+  const extra = details.extraDie;
   return {
     total,
-    outcome: result,
+    outcome: OUTCOME[result],
     hope: details.hope.roll,
     fear: details.fear.roll,
     modifier: details.modifier,
-    advantageValue: details.advantage?.roll,
+    advantageValue: extra ? extra.advantageRoll - extra.disadvantageRoll : undefined,
     rolledWith,
   };
 }

@@ -8,7 +8,7 @@
         "@fontsource/barlow": "5",
         "@fontsource/barlow-condensed": "5",
         "@fontsource/ibm-plex-mono": "5",
-        "@randsum/daggerheart": "1.1.1",
+        "@randsum/games": "6.0.0",
         "@vellum/protocol": "workspace:*",
         "@vellum/tracking": "workspace:*",
         "react": "^19.2.0",
@@ -414,9 +414,9 @@
 
     "@poppinss/exception": ["@poppinss/exception@1.2.3", "", {}, "sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw=="],
 
-    "@randsum/daggerheart": ["@randsum/daggerheart@1.1.1", "", { "dependencies": { "@randsum/roller": "~1.1.2" } }, "sha512-JvyXxKNpWD50H1T5qutmOmvLEFuPyewBWSbfSQBA3fF57yjZ+fTywojyUqF5FpRhVGpCAZDB7m3ifV1k4O7aqA=="],
+    "@randsum/games": ["@randsum/games@6.0.0", "", { "dependencies": { "@randsum/roller": "~5.1.0" } }, "sha512-8xmR60FG2hVo9A6IOyA6NX+/AVDmH0mxQ9ETNEjoQoUWQLYcano5EAs/QjnLYxRGXUMicCCImNd3YJ9djUETaw=="],
 
-    "@randsum/roller": ["@randsum/roller@1.1.2", "", { "bin": { "roller": "bin/randsum" } }, "sha512-b/kt8/6MBKEw3t5TQT3LtnggTREPobqVDC0spjtbBhpiLXJ0oT/qs2BZpiQ5OF/jUCXVhbNdEQgZwcgbDfYZeA=="],
+    "@randsum/roller": ["@randsum/roller@5.1.0", "", {}, "sha512-R5AJvYXsz7QSfbh4ESPkjVb4NTPNXebHlPu/r6dnuHIGsmMiV/Wv+VVYWt/+WvocXf9tGr94uyfOUXOTq8jt7Q=="],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.16", "", { "os": "android", "cpu": "arm" }, "sha512-ia3DwAs0OsMGS7+IConptSiyk9pEXkOx/AbJ2n/lAGxH3QkWQus1t8d7gnAT38FCU2sQu8lUbeR6AiZFv4JxaA=="],
 
