@@ -56,6 +56,11 @@ is stable enough to promise. See [`docs/RELEASE-STRATEGY.md`](docs/RELEASE-STRAT
   each fit a 1280×720 window. The script's details moved to a new **The OBS
   script** page.
 
+### Fixed
+
+- **Footer at the foot.** On a short page of vellumhud.com or the docs, the footer sits at the
+  bottom of the screen instead of halfway up it.
+
 ## [0.3.0] — The expansion
 
 Vellum moves to vellumhud.com on Cloudflare and grows frames, a frame creator,

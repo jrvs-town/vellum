@@ -24,6 +24,15 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* No scrolling a page does not need (Jrvs): at least one screen tall, the
+     footer at its foot on a short page and below the content on a long one,
+     in the flow, never fixed. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+body > main {
+  flex: 1 0 auto;
 }
 ::selection {
   background: var(--color-signal);
