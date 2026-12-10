@@ -41,6 +41,8 @@ CI (`.github/workflows/ci.yml`) runs the same scripts; `CI Success` is the one g
 
 - Bun only, never npm or yarn. ESLint lints; Prettier formats (`bun run format:write`).
 - Strict TypeScript throughout. Modern Chromium only: the OBS browser source is CEF.
+- No needless scrolling (Jrvs): a page scrolls only when its content demands it; on a short page the
+  footer sits at the foot of the screen, in the flow, never fixed.
 - Legibility is a feature: the HUD must read at a 640×360 Discord tile.
 - A user-visible change gets a line under `[Unreleased]` in `CHANGELOG.md`.
 
