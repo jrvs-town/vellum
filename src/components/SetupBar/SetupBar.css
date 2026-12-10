@@ -1,5 +1,6 @@
 .setup-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--spacing-lg);
 }
@@ -38,8 +39,17 @@
   color: var(--color-label);
 }
 
-.setup-bar__actions {
+/* The far end: the stamps (left out inside OBS), then any actions. */
+.setup-bar__end {
   margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-lg);
+}
+
+.setup-bar__actions {
   display: flex;
   gap: var(--spacing-sm);
 }

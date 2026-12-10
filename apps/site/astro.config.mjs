@@ -14,7 +14,10 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/jrvs-works/vellum' }],
       customCss: ['./src/styles/global.css', './src/styles/starlight.css'],
-      components: { ThemeSelect: './src/overrides/Empty.astro' },
+      components: {
+        ThemeSelect: './src/overrides/Empty.astro',
+        Footer: './src/overrides/Footer.astro',
+      },
       editLink: { baseUrl: 'https://github.com/jrvs-works/vellum/edit/main/apps/site/' },
       sidebar: [
         {

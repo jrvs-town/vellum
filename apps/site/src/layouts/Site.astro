@@ -7,6 +7,8 @@
 import '../styles/global.css';
 import '../styles/site.css';
 import wordmark from '../assets/wordmark-dark.svg?raw';
+import Footer from '@srdtown/ui/astro/footer';
+import RollsByRandsum from '../components/RollsByRandsum.astro';
 
 interface Props {
   title?: string;
@@ -65,28 +67,25 @@ const nav = [
     <main id="main">
       <slot />
     </main>
-    <footer class="site">
-      <div class="wrap foot-grid">
-        <div>
-          <a class="wordmark foot-mark" href="/" aria-label="Vellum home" set:html={wordmark} />
-          <p class="small">Your characters, at a glance.</p>
-        </div>
-        <nav class="foot-nav" aria-label="Footer">
-          <a href="/docs/">Quick start</a>
-          <a href="/library/">Frame Library</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/roadmap/">Roadmap</a>
-          <a href="https://github.com/jrvs-works/vellum">GitHub</a>
-        </nav>
-        <div class="foot-meta">
-          <p class="small">
-            Vellum is open source. It is not affiliated with Darrington Press. Daggerheart is a
-            trademark of its owner; Vellum's Daggerheart module encodes SRD-derived mechanics only,
-            with no rulebook text or art.
-          </p>
-          <p class="small">Made by <a href="https://alxjrvs.com/" rel="author">Alex Jarvis</a>.</p>
-        </div>
+    <Footer class="site" label="Footer">
+      <a href="/docs/">Quick start</a>
+      <a href="/library/">Frame Library</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/roadmap/">Roadmap</a>
+      <a href="https://github.com/jrvs-works/vellum">GitHub</a>
+      <div slot="note" class="foot-brand">
+        <a class="wordmark foot-mark" href="/" aria-label="Vellum home" set:html={wordmark} />
+        <p class="small">Your characters, at a glance.</p>
       </div>
-    </footer>
+      <div slot="note" class="foot-meta">
+        <p class="small">
+          Vellum is open source. It is not affiliated with Darrington Press. Daggerheart is a
+          trademark of its owner; Vellum's Daggerheart module encodes SRD-derived mechanics only,
+          with no rulebook text or art.
+        </p>
+        <p class="small">Made by <a href="https://alxjrvs.com/" rel="author">Alex Jarvis</a>.</p>
+      </div>
+      <RollsByRandsum slot="stamps" />
+    </Footer>
   </body>
 </html>

@@ -1,0 +1,17 @@
+.stamps {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  color: var(--color-label);
+}
+
+.stamps st-jrvs-works-stamp,
+.stamps__rolls-by svg {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.stamps__rolls-by {
+  color: inherit;
+}

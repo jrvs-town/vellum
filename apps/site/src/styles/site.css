@@ -490,36 +490,74 @@ header.site {
 }
 
 /* ---------- footer ---------- */
-footer.site {
-  border-top: 1px solid var(--color-rule);
-  padding-block: 3rem;
+/*
+ * The kit's footer (st-footer from @srdtown/ui) laid out as Vellum's three
+ * columns: the wordmark with the stamps under it, the links, the small print.
+ * The stamps fill the space under the wordmark, so the footer is no taller.
+ */
+st-footer.site {
+  --st-sunken: transparent;
+  --st-line: var(--color-rule);
+  --st-ink: var(--color-text);
+  --st-ink-muted: var(--color-muted);
+  --st-font-body: var(--font-family-body);
+  --st-footer-width: 72rem;
+  --st-tap: 24px;
 }
-.foot-grid {
+/* A finger gets the kit's full-size target. */
+@media (pointer: coarse) {
+  st-footer.site {
+    --st-tap: 44px;
+  }
+}
+st-footer.site::part(footer) {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
-  gap: 2.5rem;
+  grid-template-areas:
+    'brand links meta'
+    'stamps links meta';
+  grid-template-rows: auto 1fr;
+  gap: 0 2.5rem;
   align-items: start;
+  /* The width of .wrap, inside its padding. */
+  inline-size: min(100% - 2 * clamp(1rem, 4vw, 2.5rem), 72rem - 2 * clamp(1rem, 4vw, 2.5rem));
+  padding-block: 3rem;
 }
-.foot-grid .foot-mark {
-  margin-bottom: 0.75rem;
+/* The small print's two blocks take their own columns. */
+st-footer.site::part(note) {
+  display: contents;
 }
-.foot-nav {
-  display: grid;
+st-footer.site::part(links) {
+  grid-area: links;
+  flex-direction: column;
+  flex-wrap: nowrap;
   gap: 0.35rem;
+}
+st-footer.site::part(stamps) {
+  grid-area: stamps;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--color-label);
+}
+st-footer.site > a {
+  color: var(--color-label);
   font-size: 0.9375rem;
 }
-.foot-nav a {
-  color: var(--color-label);
+st-footer.site > a:hover {
+  color: var(--color-text);
   text-decoration: none;
 }
-.foot-nav a:hover {
-  color: var(--color-text);
+.foot-brand {
+  grid-area: brand;
+}
+.foot-brand .foot-mark {
+  margin-bottom: 0.75rem;
 }
 .foot-meta {
+  grid-area: meta;
   display: grid;
   gap: 0.6rem;
 }
-
 /* ---------- responsive ---------- */
 @media (max-width: 60rem) {
   .grid-4,
@@ -542,8 +580,18 @@ footer.site {
   .hero {
     background: var(--color-night);
   }
-  .foot-grid {
-    grid-template-columns: minmax(0, 1fr);
+  /* One column, with the stamps beside the wordmark rather than a row of their own. */
+  st-footer.site::part(footer) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand stamps'
+      'links links'
+      'meta meta';
+    grid-template-rows: auto;
+    gap: 2.5rem 1rem;
+  }
+  st-footer.site::part(stamps) {
+    margin-top: 0;
   }
 }
 @media (max-width: 36rem) {
