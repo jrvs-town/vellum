@@ -8,7 +8,7 @@ import '../styles/global.css';
 import '../styles/site.css';
 import wordmark from '../assets/wordmark-dark.svg?raw';
 import Footer from '@srdtown/ui/astro/footer';
-import RollsByRandsum from '../components/RollsByRandsum.astro';
+import RollsBy from '@randsum/ui/astro/rolls-by';
 
 interface Props {
   title?: string;
@@ -85,7 +85,7 @@ const nav = [
         </p>
         <p class="small">Made by <a href="https://alxjrvs.com/" rel="author">Alex Jarvis</a>.</p>
       </div>
-      <RollsByRandsum slot="stamps" />
+      <span slot="stamps"><RollsBy /></span>
     </Footer>
   </body>
 </html>

@@ -6,12 +6,7 @@
 }
 
 .stamps st-jrvs-works-stamp,
-.stamps__rolls-by svg {
+.stamps randsum-rolls-by {
   display: block;
   height: 32px;
-  width: auto;
-}
-
-.stamps__rolls-by {
-  color: inherit;
 }

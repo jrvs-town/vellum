@@ -539,6 +539,9 @@ st-footer.site::part(stamps) {
   margin-top: 1rem;
   color: var(--color-label);
 }
+st-footer.site randsum-rolls-by {
+  block-size: 2rem;
+}
 st-footer.site > a {
   color: var(--color-label);
   font-size: 0.9375rem;
