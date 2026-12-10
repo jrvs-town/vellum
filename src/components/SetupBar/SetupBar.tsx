@@ -2,6 +2,7 @@ import './SetupBar.css';
 import type { ReactNode } from 'react';
 import wordmarkUrl from '../../../docs/branding/wordmark-dark.svg';
 import { useSystem } from '../../systems/useSystem';
+import { Stamps, showStamps } from '../Stamps';
 
 interface SetupBarProps {
   /** What this setup screen is for, e.g. "Player setup". */
@@ -12,7 +13,8 @@ interface SetupBarProps {
 
 /**
  * The strip across the top of every setup screen: the Nameplate wordmark, then
- * which screen you're setting up and for which game, on a label plate.
+ * which screen you're setting up and for which game, on a label plate, then
+ * the family stamps.
  */
 export function SetupBar({ title, children }: SetupBarProps) {
   const system = useSystem();
@@ -23,7 +25,12 @@ export function SetupBar({ title, children }: SetupBarProps) {
         <span className="setup-bar__scene">{title}</span>
         <span className="setup-bar__system">{system.label}</span>
       </p>
-      {children && <div className="setup-bar__actions">{children}</div>}
+      {(showStamps() || children) && (
+        <div className="setup-bar__end">
+          <Stamps />
+          {children && <div className="setup-bar__actions">{children}</div>}
+        </div>
+      )}
     </header>
   );
 }

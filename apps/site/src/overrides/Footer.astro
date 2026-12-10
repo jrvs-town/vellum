@@ -1,0 +1,91 @@
+---
+// Starlight's docs footer with the family stamps added: JRVS.works (from
+// @srdtown/ui) and Rolls by RANDSUM, small, in the 3rem Starlight leaves above
+// the edit-link row, so the footer grows no taller. The rest is Starlight
+// 0.42's own footer.
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import Pagination from 'virtual:starlight/components/Pagination';
+import config from 'virtual:starlight/user-config';
+import { Icon } from '@astrojs/starlight/components';
+import JrvsWorksStamp from '@srdtown/ui/astro/jrvs-works-stamp';
+import RollsByRandsum from '../components/RollsByRandsum.astro';
+---
+
+<footer class="sl-flex">
+  <div class="meta sl-flex">
+    <EditLink />
+    <LastUpdated />
+  </div>
+  <span class="stamps sl-flex">
+    <JrvsWorksStamp />
+    <RollsByRandsum />
+  </span>
+  <Pagination />
+
+  {
+    config.credits && (
+      <a class="kudos sl-flex" href="https://starlight.astro.build">
+        <Icon name={'starlight'} /> {Astro.locals.t('builtWithStarlight.label')}
+      </a>
+    )
+  }
+</footer>
+
+<style>
+  @layer starlight.core {
+    footer {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .meta {
+      gap: 0.75rem 3rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+    }
+    .meta > :global(p:only-child) {
+      margin-inline-start: auto;
+    }
+    .kudos {
+      align-items: center;
+      gap: 0.5em;
+      margin: 1.5rem auto;
+      font-size: var(--sl-text-xs);
+      text-decoration: none;
+      color: var(--sl-color-gray-3);
+    }
+    .kudos:hover {
+      color: var(--sl-color-white);
+    }
+  }
+
+  /*
+   * Outside the layers, so they win over the stamp's own size. The stamps sit
+   * in the space above the edit-link row, at its right end, so they add no
+   * height to the footer at any width.
+   */
+  footer {
+    position: relative;
+  }
+  .stamps {
+    position: absolute;
+    inset-block-start: 1.25rem;
+    inset-inline-end: 0;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-label);
+  }
+  .stamps :global(st-jrvs-works-stamp),
+  .stamps :global(.rolls-by svg) {
+    block-size: 1.25rem;
+  }
+
+  @layer starlight.components {
+    .kudos :global(svg) {
+      color: var(--sl-color-orange);
+    }
+  }
+</style>

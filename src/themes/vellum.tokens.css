@@ -50,4 +50,28 @@
      side of the screen, and mirrors on the right (outside-in). */
   --slant: -12deg;
   --slant-mirror: 12deg;
+
+  /* The roles @srdtown/ui (the JRVS.works kit) reads, filled from the chassis,
+     so its elements wear Vellum on the site and on setup screens. */
+  --st-ground: var(--color-night);
+  --st-raised: var(--color-plate-raised);
+  --st-sunken: var(--color-plate);
+  --st-line: var(--color-rule);
+  --st-line-strong: var(--color-muted);
+  --st-ink: var(--color-text);
+  --st-ink-muted: var(--color-label);
+  --st-ink-subtle: var(--color-muted);
+  --st-brand: var(--color-signal);
+  --st-on-brand: var(--color-signal-ink);
+  --st-accent: var(--color-stress);
+  --st-danger: var(--color-hit);
+  --st-on-danger: var(--color-night);
+  --st-success: var(--color-player);
+  --st-warning: var(--color-signal);
+  --st-focus: var(--color-signal);
+  --st-font-body: var(--font-family-body);
+  --st-font-display: var(--font-family-display);
+  --st-font-mono: var(--font-family-mono);
+  --st-radius: 0;
+  --st-radius-lg: 0;
 }
