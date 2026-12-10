@@ -29,7 +29,7 @@
     "@fontsource/barlow-condensed": "5",
     "@fontsource/ibm-plex-mono": "5",
     "@randsum/games": "6.0.0",
-    "@srdtown/ui": "0.2.0",
+    "@srdtown/ui": "0.4.0",
     "@vellum/protocol": "workspace:*",
     "@vellum/tracking": "workspace:*",
     "react": "^19.2.0",
