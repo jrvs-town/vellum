@@ -30,7 +30,7 @@
     "@fontsource/ibm-plex-mono": "5",
     "@randsum/games": "6.0.0",
     "@randsum/ui": "0.5.0",
-    "@srdtown/ui": "0.4.0",
+    "@srdtown/ui": "0.6.0",
     "@vellum/protocol": "workspace:*",
     "@vellum/tracking": "workspace:*",
     "react": "^19.2.0",

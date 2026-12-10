@@ -20,7 +20,7 @@ is stable enough to promise. See [`docs/RELEASE-STRATEGY.md`](docs/RELEASE-STRAT
 ### Added
 
 - **Family stamps.** The setup bar, the vellumhud.com footer and the docs footer
-  carry the JRVS.works and Rolls by RANDSUM stamps. The site's footer is the
+  carry the Rolls by RANDSUM and JRVS.works stamps, in that order. The site's footer is the
   shared JRVS.works kit's (`@srdtown/ui`), in Vellum's colours, and is no taller
   than before.
 
