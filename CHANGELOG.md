@@ -197,4 +197,4 @@ scene into OBS — no toolchain required, still local-only, nothing uploaded.
   migrates forward on load, so a character authored against an earlier schema
   opens without a hard failure.
 
-[0.2.0]: https://github.com/alxjrvs/vellum/releases/tag/v0.2.0
+[0.2.0]: https://github.com/jrvs-works/vellum/releases/tag/v0.2.0

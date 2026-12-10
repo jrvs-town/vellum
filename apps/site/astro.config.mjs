@@ -12,10 +12,10 @@ export default defineConfig({
       title: 'Vellum',
       logo: { src: './src/assets/wordmark-dark.svg', replacesTitle: true },
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/alxjrvs/vellum' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/jrvs-works/vellum' }],
       customCss: ['./src/styles/global.css', './src/styles/starlight.css'],
       components: { ThemeSelect: './src/overrides/Empty.astro' },
-      editLink: { baseUrl: 'https://github.com/alxjrvs/vellum/edit/main/apps/site/' },
+      editLink: { baseUrl: 'https://github.com/jrvs-works/vellum/edit/main/apps/site/' },
       sidebar: [
         {
           label: 'Get on camera',
