@@ -4,7 +4,7 @@ Vellum is an OBS overlay, so the highest-signal question during development is
 one only OBS can answer: **what does the browser source actually render, at the
 size it is actually configured?** A headless browser approximates it — but it
 cannot tell you that the source is 1280 wide when the layout assumes 1920, which
-is exactly the bug that shipped as [#64](https://github.com/alxjrvs/vellum/pull/64).
+is exactly the bug that shipped as [#64](https://github.com/jrvs-town/vellum/pull/64).
 
 The repo therefore declares an optional MCP server in `.mcp.json` that lets an
 AI coding agent talk to a running OBS over the **obs-websocket** protocol: read
@@ -49,7 +49,7 @@ itself is unchanged, still local-only, and still makes no network calls.
 ## If the server won't start
 
 - **It fails immediately with a 1Password error.** The item does not exist or
-  the reference is wrong — check `op://Vellum/obs-websocket/credential`
+  the reference is wrong — check `op://JrvsTown/vellum-obs-websocket/credential`
   resolves for you, and see the next section if that vault isn't yours.
 - **It starts but never completes the MCP handshake.** `op run` conceals secrets
   in the subprocess's stdout/stderr by default, and an MCP stdio server speaks
@@ -64,7 +64,7 @@ itself is unchanged, still local-only, and still makes no network calls.
 
 ## If you don't have that 1Password vault
 
-The `op://Vellum/obs-websocket/credential` reference in `.mcp.json` is
+The `op://JrvsTown/vellum-obs-websocket/credential` reference in `.mcp.json` is
 maintainer-specific and will not resolve for you. Two ways round it:
 
 - **Point it at your own secret.** Edit the `env` value to your own `op://`
