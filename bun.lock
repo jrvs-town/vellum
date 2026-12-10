@@ -28,6 +28,7 @@
         "eslint-plugin-react-refresh": "^0.5.2",
         "fengari": "0.1.4",
         "globals": "^15.14.0",
+        "jrvs-works-ci": "github:jrvs-works/ci#v1",
         "jsdom": "^26.0.0",
         "lint-staged": "^17.0.2",
         "prettier": "^3.8.3",
@@ -1003,6 +1004,8 @@
     "istanbul-lib-report": ["istanbul-lib-report@3.0.1", "", { "dependencies": { "istanbul-lib-coverage": "^3.0.0", "make-dir": "^4.0.0", "supports-color": "^7.1.0" } }, "sha512-GCfE1mtsHGOELCU8e/Z7YWzpmybrx/+dSTfLrvY8qRmaY6zXTKWn6WQIjaAFw069icm6GVMNkgu0NzI4iPZUNw=="],
 
     "istanbul-reports": ["istanbul-reports@3.2.0", "", { "dependencies": { "html-escaper": "^2.0.0", "istanbul-lib-report": "^3.0.0" } }, "sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA=="],
+
+    "jrvs-works-ci": ["jrvs-works-ci@github:jrvs-works/ci#2f38b14", { "bin": { "review-stamp": "bin/review-stamp.mjs", "audit-new": "bin/audit-new.mjs" } }, "jrvs-works-ci-2f38b14", "sha512-3UEAeIjkUWbf9pO7E3xtmrJ7msQszZl2ea0BGMLxkFdidp6rY2hohkewsJZjxFCMBbzGNcrJD8WOXH4igzADVg=="],
 
     "js-tokens": ["js-tokens@10.0.0", "", {}, "sha512-lM/UBzQmfJRo9ABXbPWemivdCW8V2G8FHaHdypQaIy523snUjog0W71ayWXTjiR+ixeMyVHN2XcpnTd/liPg/Q=="],
 

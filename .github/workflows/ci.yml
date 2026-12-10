@@ -1,113 +1,42 @@
-name: CI
-
-# Runs the repo's own scripts — `check`, `test`, `build` — on every pull
-# request and on every push to main. `pages.yml` deploys; this is the gate
+# The three required checks, shared across JRVS.works: Test, Audit, Review.
+# See https://github.com/jrvs-works/ci. deploy.yml publishes; this is the gate
 # that says the thing being deployed is sound.
+name: CI
 
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 13 * * 1' # weekly full audit
+  workflow_dispatch:
 
 permissions:
   contents: read
+  checks: read
+  pull-requests: read
 
 # One run per ref. PR runs are superseded by the next push; main runs are
 # not cancelled, so every commit on the default branch keeps a real verdict.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
-    name: Lint, format, typecheck
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Check
-        # `bun run lint && bun run format && bun run typecheck`
-        run: bun run check
-
   test:
-    name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Test
-        # `vitest run --coverage`
-        run: bun run test
-
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Build
-        # `tsc -b && vite build && obs:check` — the OBS bundle check
-        # (scripts/check-obs-bundle.ts) runs for free at the end of it.
-        run: bun run build
-
-      - name: Build Stream Deck plugin
-        # Bundles apps/streamdeck into the installable .streamDeckPlugin file.
-        run: bun run deck:build
-
-  site:
-    name: Site
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        # One install at the root covers every workspace (apps/*).
-        run: bun install --frozen-lockfile
-
-      - name: Build
-        # Astro + Starlight static build to apps/site/dist (vellumhud.com).
-        run: bun run site:build
-
-  ci-success:
-    name: CI Success
-    # The single aggregate gate: make this the required status check for
-    # `main`, and adding a job above only requires extending `needs:`.
-    #
-    # `if: always()` makes this job RUN even when a dependency failed — it
-    # does NOT make it FAIL with them. The step below is what turns a failed
-    # dependency into a failed gate; without it this check is permanently
-    # green and gates nothing.
-    if: always()
-    needs: [check, test, build, site]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fail if any dependency failed
-        # Tests for failure/cancelled rather than "not success", so a job
-        # that is legitimately skipped leaves the gate passing.
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+    if: github.event_name != 'schedule'
+    uses: jrvs-works/ci/.github/workflows/test.yml@v1
+    with:
+      # Lint, format, typecheck; vitest with coverage; the app build (which
+      # ends in the OBS bundle check); the Stream Deck plugin; the site.
+      run: >-
+        bun run check &&
+        bun run test &&
+        bun run build &&
+        bun run deck:build &&
+        bun run site:build
+  audit:
+    uses: jrvs-works/ci/.github/workflows/audit.yml@v1
+  review:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    uses: jrvs-works/ci/.github/workflows/review.yml@v1
