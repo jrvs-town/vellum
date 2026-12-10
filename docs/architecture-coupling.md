@@ -52,12 +52,12 @@ There is **no registry and no system-selection mechanism** anywhere — the acti
 - `src/main.tsx:7,9,17,18` — imports + provider props
 - `src/character/fixtures.ts:6` `system:'daggerheart'`
 - `src/components/CharacterSetup/CharacterSetup.tsx:79` `system:'daggerheart'`
-- `src/dice/rollDuality.ts:1` `import { roll } from '@randsum/daggerheart'`; `package.json` dep `@randsum/daggerheart@1.1.1`
+- `src/dice/rollDuality.ts:1` `import { roll } from '@randsum/games/daggerheart'`; `package.json` dep `@randsum/games@6.0.0`
 - **Dead weight:** `SystemConfig.hpClassTable` + `armorTable` (`daggerheart.system.ts:9-26`) are defined + unit-tested but **consumed by no runtime component** (only `coreConditions` is used). CharacterSetup takes raw slot counts instead.
 
 ## 5. Dice roller — MED effort, cleanly isolated
 
-- `src/dice/rollDuality.ts` is entirely DH (Duality Hope/Fear d12s, advantage d6, outcomes hope/fear/critical-hope), a thin typed seam over `@randsum/daggerheart`.
+- `src/dice/rollDuality.ts` is entirely DH (Duality Hope/Fear d12s, advantage d6, outcomes hope/fear/critical-hope), a thin typed seam over `@randsum/games/daggerheart`.
 - Wired: `dice/index.ts` → `DiceRoller.tsx:3` → `GmHud.tsx:3` (GM HUD always renders it). `DiceRoller.tsx` UI hardcodes duality concepts (`OUTCOME_LABEL:11`, Hope/Fear dice `:56-58`, advantage modes `:5`).
 - To generalize: SystemConfig owns an optional dice/roller descriptor; DiceRoller renders from it. Systems without dice omit it.
 
@@ -65,7 +65,7 @@ There is **no registry and no system-selection mechanism** anywhere — the acti
 
 - `daggerheart.system.test.ts` — stays as the DH suite (add a parallel per system).
 - `character/template.test.ts` — asserts `system==='daggerheart'`.
-- `dice/rollDuality.test.ts:5` — `vi.mock('@randsum/daggerheart')`.
+- `dice/rollDuality.test.ts:5` — `vi.mock('@randsum/games/daggerheart')`.
 - **Every component test** wraps in `<SystemProvider system={daggerheartSystem}>` — needs a shared test helper taking an arbitrary system, but does **not block** a 2nd system.
 - `themes/no-hardcoded-values.test.ts` — **not system-coupled** (scans CSS for hardcoded colors). No change.
 
@@ -79,7 +79,7 @@ There is **no registry and no system-selection mechanism** anywhere — the acti
 4. **`PlayerHud.tsx:13-16` roster + the 5 named wrappers** — replace with a system-declared track list rendered through the already-generic `StatTrack`. `ConditionsPanel` is the model.
 5. **`parseCharacter.ts` field-by-field validation** — derive from the SystemConfig track schema.
 6. **No registry / selection layer** — `SYSTEM_IDS`, static `main.tsx` wiring, `CharacterSetup.tsx:79`. Add an id→config registry + active-system persistence.
-7. **Dice** — isolate `rollDuality` + DiceRoller + the `@randsum/daggerheart` dep behind a system-owned roller descriptor.
+7. **Dice** — isolate `rollDuality` + DiceRoller + the `@randsum/games/daggerheart` dep behind a system-owned roller descriptor.
 8. **`HpThresholds`** — system-optional widget or generalized.
 
 **Cheapest early win:** the plumbing already proves the pattern (`StatTrack` + `ConditionsPanel` are data-driven), and `hpClassTable`/`armorTable` are declared-but-unread — so the generalization has a real foothold. The heavy lift is the character model (#2/#3), not the provider seam.

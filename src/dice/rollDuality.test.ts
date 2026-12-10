@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { rollDuality } from './rollDuality';
 
 const roll = vi.hoisted(() => vi.fn());
-vi.mock('@randsum/daggerheart', () => ({ roll }));
+vi.mock('@randsum/games/daggerheart', () => ({ roll }));
 
 function engineResult(over: {
   total: number;
-  type: 'hope' | 'fear' | 'critical hope';
+  type: 'hope' | 'fear' | 'critical_hope';
   hope: number;
   fear: number;
   modifier: number;
@@ -20,7 +20,13 @@ function engineResult(over: {
       hope: { roll: over.hope, amplified: false },
       fear: { roll: over.fear, amplified: false },
       modifier: over.modifier,
-      ...(over.advantage !== undefined ? { advantage: { roll: over.advantage } } : {}),
+      extraDie:
+        over.advantage === undefined
+          ? undefined
+          : {
+              advantageRoll: Math.max(over.advantage, 0),
+              disadvantageRoll: Math.max(-over.advantage, 0),
+            },
     },
   };
 }
@@ -85,7 +91,7 @@ describe('rollDuality — result normalization', () => {
 
 describe('rollDuality — integration with the real engine', () => {
   it('rolls valid duality dice with a coherent total across many samples', async () => {
-    vi.doUnmock('@randsum/daggerheart');
+    vi.doUnmock('@randsum/games/daggerheart');
     vi.resetModules();
     const { rollDuality: realRoll } = await import('./rollDuality');
 
