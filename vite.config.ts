@@ -57,7 +57,7 @@ function routeCopies(): Plugin {
     enforce: 'post',
     generateBundle(_options, bundle) {
       const index = bundle['index.html'];
-      if (!index || index.type !== 'asset') return;
+      if (index?.type !== 'asset') return;
       const html = String(index.source).replaceAll('="./', '="../../');
       for (const page of routePages()) {
         this.emitFile({ type: 'asset', fileName: `${page}/index.html`, source: html });

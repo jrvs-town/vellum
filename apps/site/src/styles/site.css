@@ -385,7 +385,7 @@ header.site {
 }
 .codeblock pre {
   padding: 1.25rem 1.5rem;
-  font: 400 0.875rem/1.65 var(--font-family-mono);
+  font: 400 0.875rem / 1.65 var(--font-family-mono);
   color: var(--color-text);
 }
 .codeblock code {
@@ -438,7 +438,7 @@ header.site {
   color: var(--color-label);
 }
 .key kbd {
-  font: 500 0.75rem/1 var(--font-family-mono);
+  font: 500 0.75rem / 1 var(--font-family-mono);
   color: var(--color-label);
 }
 
@@ -449,7 +449,7 @@ header.site {
   gap: 6px;
   margin-top: 0.75rem;
   flex-wrap: wrap;
-  font: 700 0.875rem/1 var(--font-family-display);
+  font: 700 0.875rem / 1 var(--font-family-display);
   letter-spacing: 0.05em;
   color: var(--color-label);
 }
@@ -473,7 +473,7 @@ header.site {
   text-align: center;
   background: transparent;
   border: 1px dashed var(--color-rule);
-  font: 400 0.75rem/1 var(--font-family-mono);
+  font: 400 0.75rem / 1 var(--font-family-mono);
   color: var(--color-muted);
 }
 

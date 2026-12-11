@@ -1,9 +1,10 @@
 // Shared property-inspector glue: the Stream Deck app calls
 // connectElgatoStreamDeckSocket when the panel opens. Each <select data-setting>
 // reads from and writes to the action's settings.
+// biome-ignore lint/correctness/noUnusedVariables: the Stream Deck app calls it by name.
 function connectElgatoStreamDeckSocket(port, uuid, registerEvent, _info, actionInfo) {
   const settings = JSON.parse(actionInfo).payload.settings || {};
-  const socket = new WebSocket('ws://127.0.0.1:' + port);
+  const socket = new WebSocket(`ws://127.0.0.1:${port}`);
   socket.addEventListener('open', () => {
     socket.send(JSON.stringify({ event: registerEvent, uuid }));
   });

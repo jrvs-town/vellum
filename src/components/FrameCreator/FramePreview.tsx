@@ -137,7 +137,7 @@ export function FramePreview({
     const stage = stageRef.current;
     if (!stage || !onMeasure || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(measure);
-    stage.querySelectorAll('.hud__region').forEach((el) => observer.observe(el));
+    for (const el of stage.querySelectorAll('.hud__region')) observer.observe(el);
     return () => observer.disconnect();
   }, [measure, onMeasure]);
 

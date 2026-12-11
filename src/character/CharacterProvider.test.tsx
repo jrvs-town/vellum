@@ -11,10 +11,15 @@ function Probe() {
   return (
     <div>
       <p data-testid="name">{character?.identity.name ?? 'NONE'}</p>
-      <button onClick={() => dispatch({ type: 'SET_CHARACTER', character: makeCharacter() })}>
+      <button
+        type="button"
+        onClick={() => dispatch({ type: 'SET_CHARACTER', character: makeCharacter() })}
+      >
         set
       </button>
-      <button onClick={() => dispatch({ type: 'CLEAR_CHARACTER' })}>clear</button>
+      <button type="button" onClick={() => dispatch({ type: 'CLEAR_CHARACTER' })}>
+        clear
+      </button>
     </div>
   );
 }

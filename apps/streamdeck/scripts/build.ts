@@ -34,7 +34,7 @@ if (!result.success) {
   for (const log of result.logs) console.error(log);
   process.exit(1);
 }
-writeFileSync(join(out, 'bin', 'package.json'), JSON.stringify({ type: 'module' }) + '\n');
+writeFileSync(join(out, 'bin', 'package.json'), `${JSON.stringify({ type: 'module' })}\n`);
 
 await $`zip -qr -X ${target} ${pluginDir}`.cwd(stage);
 rmSync(stage, { recursive: true, force: true });

@@ -18,10 +18,8 @@
   flex-direction: column;
   justify-content: flex-start;
   /* Room for four rows; older rolls slide out of view below. */
-  height: calc(
-    4 * (var(--font-size-heading) + 2 * var(--spacing-xs) + 2 * var(--border-width)) + 3 *
-      var(--spacing-sm)
-  );
+  --row: calc(var(--font-size-heading) + 2 * var(--spacing-xs) + 2 * var(--border-width));
+  height: calc(4 * var(--row) + 3 * var(--spacing-sm));
   overflow: hidden;
 }
 
