@@ -26,9 +26,9 @@ layout and `docs/` the product and architecture docs (`docs/architecture.md`,
 ## Build & validation
 
 ```bash
-bun install          # also installs the pre-commit hook (lint-staged + typecheck)
+bun install          # also installs the pre-commit hook (Biome on staged files + typecheck)
 bun run dev          # the app on the Vite dev server
-bun run check        # eslint, prettier --check, typecheck
+bun run check        # biome lint, biome format, typecheck
 bun run test         # vitest with coverage
 bun run build        # tsc, vite build, then the OBS bundle check
 bun run site:build   # vellumhud.com (apps/site, Astro + Starlight)
@@ -39,7 +39,7 @@ CI (`.github/workflows/ci.yml`) runs the same scripts; `CI Success` is the one g
 
 ## Conventions
 
-- Bun only, never npm or yarn. ESLint lints; Prettier formats (`bun run format:write`).
+- Bun only, never npm or yarn. Biome lints and formats (`bun run format:write`); it does not format Markdown, YAML, HTML or Astro.
 - Strict TypeScript throughout. Modern Chromium only: the OBS browser source is CEF.
 - No needless scrolling (Jrvs): a page scrolls only when its content demands it; on a short page the
   footer sits at the foot of the screen, in the flow, never fixed.

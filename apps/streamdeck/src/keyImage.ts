@@ -25,7 +25,7 @@ export const TONES: Record<string, string> = {
   frame: '#f2efe6',
 };
 
-function escape(text: string): string {
+function escapeXml(text: string): string {
   return text.replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c
@@ -43,7 +43,7 @@ function plate(label: string, tone: string): string {
   return (
     `<rect x="0" y="0" width="${SIZE}" height="44" fill="${PLATE}"/>` +
     `<rect x="0" y="0" width="10" height="44" fill="${tone}"/>` +
-    `<text x="77" y="31" font-family="${FONT}" font-weight="900" font-size="${size}" fill="${INK}" text-anchor="middle">${escape(text)}</text>`
+    `<text x="77" y="31" font-family="${FONT}" font-weight="900" font-size="${size}" fill="${INK}" text-anchor="middle">${escapeXml(text)}</text>`
   );
 }
 
@@ -90,7 +90,7 @@ export function trackKey(
   const size = fit(value, 52, 0.58, 100);
   return wrap(
     plate(label, tone) +
-      `<text x="${step === 0 ? 72 : 60}" y="100" font-family="${FONT}" font-weight="900" font-size="${size}" fill="${track ? VALUE : MUTED}" text-anchor="middle">${escape(value)}</text>` +
+      `<text x="${step === 0 ? 72 : 60}" y="100" font-family="${FONT}" font-weight="900" font-size="${size}" fill="${track ? VALUE : MUTED}" text-anchor="middle">${escapeXml(value)}</text>` +
       (step === 0 ? '' : stepBadge(step)) +
       (track ? meter(track.value, track.max, tone) : '')
   );
@@ -115,7 +115,7 @@ export function frameKey(frameLabel: string | undefined, delta: number): string 
   const arrow = delta < 0 ? '◀ PREV' : 'NEXT ▶';
   return wrap(
     plate('Frame', TONES.frame) +
-      `<text x="72" y="92" font-family="${FONT}" font-weight="800" font-size="${size}" fill="${frameLabel ? VALUE : MUTED}" text-anchor="middle">${escape(name)}</text>` +
+      `<text x="72" y="92" font-family="${FONT}" font-weight="800" font-size="${size}" fill="${frameLabel ? VALUE : MUTED}" text-anchor="middle">${escapeXml(name)}</text>` +
       `<text x="72" y="130" font-family="${FONT}" font-weight="900" font-size="22" fill="${MUTED}" text-anchor="middle">${arrow}</text>`
   );
 }

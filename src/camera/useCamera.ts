@@ -52,7 +52,9 @@ export function useCamera(enabled: boolean): CameraState {
       .then(
         (s) => {
           if (cancelled) {
-            s.getTracks().forEach((t) => t.stop());
+            s.getTracks().forEach((t) => {
+              t.stop();
+            });
             return;
           }
           stream = s;
@@ -64,7 +66,9 @@ export function useCamera(enabled: boolean): CameraState {
       );
     return () => {
       cancelled = true;
-      stream?.getTracks().forEach((t) => t.stop());
+      stream?.getTracks().forEach((t) => {
+        t.stop();
+      });
     };
   }, [enabled]);
 
