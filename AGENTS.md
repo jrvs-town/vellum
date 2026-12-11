@@ -56,5 +56,5 @@ CI (`.github/workflows/ci.yml`) runs the same scripts; `CI Success` is the one g
 ## Merging
 
 Squash-merge only, with conventional-commit titles and a scope (`feat(frames):`,
-`fix(obs):`, `docs:`), once `CI Success` is green. A merge to main deploys
-vellumhud.com (`deploy.yml`).
+`fix(obs):`, `docs:`), once `CI Success` is green. Once CI is green on main, `deploy.yml` (the shared
+Deploy from jrvs-works/ci) publishes vellumhud.com.
